@@ -129,5 +129,5 @@ enterprise-msp-cloud-workplace/
 ## 👤 Author
 
 **Calogero Fragapane** – IT Systems Specialist (Fachinformatiker für Systemintegration) | Cloud, Infrastructure & Modern Workplace  
-* **LinkedIn:** [https://linkedin.com](https://linkedin.com)  
-* **GitHub:** [https://github.com](https://github.com)
+* **LinkedIn:** [https://linkedin.com](https://linkedin.com/in/calogero-fragapane-b34883276)
+* **GitHub:** [https://github.com](https://github.com/Cfragapane)
