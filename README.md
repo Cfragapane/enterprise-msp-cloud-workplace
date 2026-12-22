@@ -16,6 +16,7 @@ Engineered to reflect real-world system house and enterprise IT operations, the 
 1. Zero-Trust Network & 6-VLAN Segmentation
 
 Editable Draw.io source file: diagrams/01-network-topology.drawio
+
 ![6-VLAN MSP Network Topology](diagrams/01-network-topology.png)
 
 
