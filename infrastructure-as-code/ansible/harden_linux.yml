@@ -1,0 +1,47 @@
+---
+- name: Harden Customer-B Linux Application Servers (VLAN 40)
+  hosts: customer_b_servers
+  become: true
+
+  tasks:
+    - name: Update apt cache and install security packages
+      apt:
+        update_cache: true
+        name:
+          - ufw
+          - fail2ban
+          - unattended-upgrades
+        state: present
+
+    - name: Disable SSH root login and password authentication
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: "{{ item.regexp }}"
+        line: "{{ item.line }}"
+      loop:
+        - { regexp: '^#?PermitRootLogin', line: 'PermitRootLogin no' }
+        - { regexp: '^#?PasswordAuthentication', line: 'PasswordAuthentication no' }
+      notify: Restart SSH
+
+    - name: Configure UFW default deny incoming and allow SSH/HTTPS
+      ufw:
+        rule: "{{ item.rule }}"
+        port: "{{ item.port | default(omit) }}"
+        proto: "{{ item.proto | default(omit) }}"
+        direction: "{{ item.direction | default(omit) }}"
+        policy: "{{ item.policy | default(omit) }}"
+      loop:
+        - { direction: 'incoming', policy: 'deny' }
+        - { direction: 'outgoing', policy: 'allow' }
+        - { rule: 'allow', port: '22', proto: 'tcp' }
+        - { rule: 'allow', port: '443', proto: 'tcp' }
+
+    - name: Enable UFW firewall
+      ufw:
+        state: enabled
+
+  handlers:
+    - name: Restart SSH
+      service:
+        name: ssh
+        state: restarted
