@@ -20,26 +20,17 @@ Editable Draw.io source file: diagrams/01-network-topology.drawio
 ![6-VLAN MSP Network Topology](diagrams/01-network-topology.png)
 
 
-VLAN ID	Network Name	Subnet	Gateway	Purpose & Hosted Workloads
-VLAN 10
-	Management	10.10.10.0/24	10.10.10.1	Proxmox VE Web-UI, Prometheus, Grafana, ITSM/CMDB (accessible via WireGuard VPN only)
-VLAN 20
-	Shared-MSP	10.10.20.0/24	10.10.20.1	Central MSP services: Veeam Backup & Replication, Linux Hardened Repo (XFS), MinIO/S3
-VLAN 30
-	Customer-A	10.10.30.0/24	10.10.30.1	Customer-A Production: Windows Server AD DC, DNS, Print Server, SQL DB, Win11 Clients
-VLAN 40
-	Customer-B	10.10.40.0/24	10.10.40.1	Isolated Customer-B workloads: Hardened Linux app servers & Docker (zero traffic to VLAN 30)
-VLAN 50
-	Storage-SAN	10.10.50.0/24	None (Air-Gapped)	TrueNAS SCALE (ZFS RAID-Z1), iSCSI SAN LUNs, SMB3 & NFSv4 shares (no WAN routing)
-VLAN 60
-	Printers-IoT	10.10.60.0/24	10.10.60.1	Isolated network printers (HP LaserJet, Zebra Label, Ricoh MFP), WAN blocked
 
-1. Zero-Trust Network & 6-VLAN SegmentationIn Google Tabellen exportieren
+| VLAN ID | Network Name | Subnet | Gateway | Purpose & Hosted Workloads |
+| :--- | :--- | :--- | :--- | :--- |
+| **VLAN 10** | `Management` | `10.10.10.0/24` | `10.10.10.1` | Proxmox VE Web-UI, Prometheus, Grafana, ITSM/CMDB (accessible via WireGuard VPN only) |
+| **VLAN 20** | `Shared-MSP` | `10.10.20.0/24` | `10.10.20.1` | Central MSP services: Veeam Backup & Replication, Linux Hardened Repo (XFS), MinIO/S3 |
+| **VLAN 30** | `Customer-A` | `10.10.30.0/24` | `10.10.30.1` | Customer-A Production: Windows Server AD DC, DNS, Print Server, SQL DB, Win11 Clients |
+| **VLAN 40** | `Customer-B` | `10.10.40.0/24` | `10.10.40.1` | Isolated Customer-B workloads: Hardened Linux app servers & Docker (zero traffic to VLAN 30) |
+| **VLAN 50** | `Storage-SAN` | `10.10.50.0/24` | *None (Air-Gapped)* | TrueNAS SCALE (ZFS RAID-Z1), iSCSI SAN LUNs, SMB3 & NFSv4 shares (no WAN routing) |
+| **VLAN 60** | `Printers-IoT` | `10.10.60.0/24` | `10.10.60.1` | Isolated network printers (HP LaserJet, Zebra Label, Ricoh MFP), WAN blocked |
 
-2. Immutable Backup (3-2-1-1-0) & DRaaS Data Flow
-
-Editable Draw.io source file: diagrams/02-backup-draas-flow.drawio
-![3-2-1-1-0 Backup & DRaaS Data Flow](diagrams/02-backup-draas-flow.png)
+02-backup-draas-flow.png)
 
 
 🚀 Core Technical Pillars
