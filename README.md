@@ -16,6 +16,8 @@ Engineered to reflect real-world system house and enterprise IT operations, the 
 1. Zero-Trust Network & 6-VLAN Segmentation
 
 Editable Draw.io source file: diagrams/01-network-topology.drawio
+![6-VLAN MSP Network Topology](diagrams/01-network-topology.png)
+
 
 VLAN ID	Network Name	Subnet	Gateway	Purpose & Hosted Workloads
 VLAN 10
@@ -36,6 +38,8 @@ VLAN 60
 2. Immutable Backup (3-2-1-1-0) & DRaaS Data Flow
 
 Editable Draw.io source file: diagrams/02-backup-draas-flow.drawio
+![3-2-1-1-0 Backup & DRaaS Data Flow](diagrams/02-backup-draas-flow.png)
+
 
 🚀 Core Technical Pillars
 
