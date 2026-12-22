@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="backup-draas" name="3-2-1-1-0 Backup &amp; DRaaS Flow">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="600">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="prod" value="1. Production Workloads (VLAN 30 &amp; 40)&#xa;• AD Domain Controller &amp; Print Server&#xa;• SQL Server (Backup-SQLDatabaseRetention.ps1)&#xa;• Linux Docker Apps" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="280" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="veeam" value="2. Veeam Backup &amp; Replication (VLAN 20)&#xa;• Incremental Forever Jobs&#xa;• Application-Aware Processing (SQL)&#xa;• Automated SureBackup Verification" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="410" y="120" width="280" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="repo" value="3. Primary Immutable Repo (VLAN 20/50)&#xa;• Linux Hardened Repository (XFS Reflink)&#xa;• TrueNAS iSCSI LUN (ZFS RAID-Z1)&#xa;• Fast Local Restore (RTO &lt; 15 min)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="780" y="40" width="310" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="4. Offsite S3 Object Storage (WORM)&#xa;• MinIO / AWS S3 (Terraform IaC)&#xa;• 30-Day Compliance Object Lock&#xa;• Audited via s3_immutability_audit.py" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="780" y="210" width="310" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="Backup / Replication" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="prod" target="veeam"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f2" value="Primary Copy" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="veeam" target="repo"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="f3" value="Capacity Tier Offload" style="edgeStyle=orthogonalEdgeStyle;html=1;" edge="1" parent="1" source="veeam" target="s3"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
